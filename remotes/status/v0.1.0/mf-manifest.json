@@ -1,0 +1,66 @@
+{
+  "id": "tb_status",
+  "name": "tb_status",
+  "metaData": {
+    "name": "tb_status",
+    "globalName": "tb_status",
+    "buildInfo": {
+      "buildVersion": "0.1.0",
+      "buildName": "@testbed/status"
+    },
+    "publicPath": "auto",
+    "remoteEntry": {
+      "name": "remoteEntry.js",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "pluginVersion": "2.9.7"
+  },
+  "shared": [
+    {
+      "id": "tb_status:react/jsx-runtime",
+      "name": "react/jsx-runtime",
+      "version": "19.3.1",
+      "singleton": true,
+      "requiredVersion": "^19.3.0",
+      "assets": {
+        "js": {
+          "sync": [],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      }
+    }
+  ],
+  "remotes": [],
+  "exposes": [
+    {
+      "id": "tb_status:Status",
+      "name": "Status",
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_Status.1ac7403d2b.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [
+            "static/css/async/__federation_expose_Status.4a9867c0f5.css"
+          ],
+          "async": []
+        }
+      },
+      "path": "./Status"
+    }
+  ]
+}
