@@ -1,0 +1,115 @@
+{
+  "id": "tb_host",
+  "name": "tb_host",
+  "metaData": {
+    "name": "tb_host",
+    "type": "app",
+    "buildInfo": {
+      "buildVersion": "0.1.0",
+      "buildName": "@testbed/host"
+    },
+    "remoteEntry": {
+      "name": "",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "globalName": "tb_host",
+    "pluginVersion": "2.9.7",
+    "publicPath": "./"
+  },
+  "shared": [
+    {
+      "id": "tb_host:react-dom/client",
+      "name": "react-dom/client",
+      "version": "19.3.1",
+      "singleton": true,
+      "requiredVersion": "^19.3.0",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/5.194e86522a.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "fallback": "",
+      "shareScope": "default"
+    },
+    {
+      "id": "tb_host:react-dom",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "singleton": true,
+      "requiredVersion": "^19.3.0",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/a.13c0e7d42c.js",
+            "static/js/async/b.3bed58b53c.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "fallback": "",
+      "shareScope": "default"
+    },
+    {
+      "id": "tb_host:react/jsx-runtime",
+      "name": "react/jsx-runtime",
+      "version": "19.3.1",
+      "singleton": true,
+      "requiredVersion": "^19.3.0",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/r.79da411102.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "fallback": "",
+      "shareScope": "default"
+    },
+    {
+      "id": "tb_host:react",
+      "name": "react",
+      "version": "19.3.1",
+      "singleton": true,
+      "requiredVersion": "^19.3.0",
+      "assets": {
+        "js": {
+          "async": [],
+          "sync": [
+            "static/js/async/k.688f1509b1.js"
+          ]
+        },
+        "css": {
+          "async": [],
+          "sync": []
+        }
+      },
+      "fallback": "",
+      "shareScope": "default"
+    }
+  ],
+  "remotes": [],
+  "exposes": []
+}
