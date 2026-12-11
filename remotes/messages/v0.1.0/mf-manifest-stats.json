@@ -1,0 +1,116 @@
+{
+  "id": "tb_messages",
+  "name": "tb_messages",
+  "metaData": {
+    "name": "tb_messages",
+    "globalName": "tb_messages",
+    "buildInfo": {
+      "buildVersion": "0.1.0",
+      "buildName": "@testbed/messages"
+    },
+    "publicPath": "auto",
+    "remoteEntry": {
+      "name": "remoteEntry.js",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "pluginVersion": "2.9.7"
+  },
+  "shared": [
+    {
+      "id": "tb_messages:react",
+      "name": "react",
+      "version": "19.3.1",
+      "requiredVersion": "^19.3.0",
+      "singleton": true,
+      "assets": {
+        "js": {
+          "sync": [],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      },
+      "usedIn": [
+        "src/Messages.tsx"
+      ],
+      "usedExports": []
+    },
+    {
+      "id": "tb_messages:react-dom",
+      "name": "react-dom",
+      "version": "19.3.1",
+      "requiredVersion": "^19.3.0",
+      "singleton": true,
+      "assets": {
+        "js": {
+          "sync": [],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      },
+      "usedIn": [],
+      "usedExports": []
+    },
+    {
+      "id": "tb_messages:react/jsx-runtime",
+      "name": "react/jsx-runtime",
+      "version": "19.3.1",
+      "requiredVersion": "^19.3.0",
+      "singleton": true,
+      "assets": {
+        "js": {
+          "sync": [],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      },
+      "usedIn": [
+        "src/Messages.tsx"
+      ],
+      "usedExports": []
+    }
+  ],
+  "remotes": [],
+  "exposes": [
+    {
+      "path": "./Messages",
+      "file": "src/Messages.tsx",
+      "id": "tb_messages:Messages",
+      "name": "Messages",
+      "requires": [
+        "react/jsx-runtime",
+        "react"
+      ],
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/4.82ccde6e21.js",
+            "static/js/async/__federation_expose_Messages.ab76817f0c.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [
+            "static/css/async/__federation_expose_Messages.0802d19b18.css"
+          ],
+          "async": []
+        }
+      }
+    }
+  ]
+}
