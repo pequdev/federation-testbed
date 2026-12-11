@@ -1,0 +1,100 @@
+/* apps/messages/src/messages.css: reads the host's --tb-* tokens, never sets them. */
+/* biome-ignore-all lint/style/noDescendingSpecificity: component-scoped rules, read top to bottom */
+.tb-messages {
+  display: grid;
+  gap: var(--tb-space);
+  color: var(--tb-text);
+  font-family: var(--tb-font);
+}
+.tb-messages__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tb-space);
+}
+.tb-messages__bar button {
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: var(--tb-radius);
+  border: 1px solid var(--tb-line);
+  background: var(--tb-surface-2);
+  color: var(--tb-text);
+  cursor: pointer;
+}
+.tb-messages__bar button:focus-visible,
+.tb-messages__scroll:focus-visible {
+  outline: 2px solid var(--tb-focus);
+  outline-offset: 2px;
+}
+.tb-messages__count,
+.tb-messages__note {
+  color: var(--tb-text-muted);
+  font-size: 0.875rem;
+}
+.tb-messages__scroll {
+  height: 360px;
+  overflow: auto;
+  border: 1px solid var(--tb-line);
+  border-radius: var(--tb-radius);
+  background: var(--tb-surface);
+  font-family: var(--tb-mono);
+  font-size: 0.8125rem;
+}
+.tb-messages__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.tb-messages__caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tb-messages__th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--tb-surface-2);
+  font-family: var(--tb-font);
+  text-align: left;
+}
+.tb-messages__td {
+  padding: 0 12px;
+  border-bottom: 1px solid var(--tb-line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-messages__spacer {
+  padding: 0;
+  border: 0;
+}
+.tb-messages__col--n {
+  width: 9ch;
+}
+.tb-messages__col--key {
+  width: 12ch;
+}
+.tb-messages__col--size {
+  width: 10ch;
+}
+.tb-messages__col--time {
+  width: 14ch;
+}
+@media (max-width: 640px) {
+  .tb-messages__wide {
+    display: none;
+  }
+  .tb-messages__table {
+    table-layout: auto;
+  }
+  .tb-messages__col--n,
+  .tb-messages__col--key {
+    width: auto;
+  }
+}

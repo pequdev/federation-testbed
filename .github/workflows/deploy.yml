@@ -1,0 +1,75 @@
+# deploy.yml: each app ships on its own (RFC-002 §6). A push to main finds the apps whose files changed; each one gets
+# its own job, run one at a time: build only that app, load the published site from the gh-pages branch into site/,
+# release the app into it (the immutability check runs against what is live), publish with the other apps' files
+# kept. A change to shared code (packages/, federation.ts, the lockfile) ships every app. Manual runs take one app.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "host, messages, usage or status"
+        required: true
+        type: choice
+        options: [host, messages, usage, status]
+permissions:
+  contents: write
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.pick.outputs.apps }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "apps=[\"${{ inputs.app }}\"]" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if git rev-parse HEAD~1 >/dev/null 2>&1; then
+            changed=$(git diff --name-only HEAD~1 HEAD)
+          else
+            changed="packages/"
+          fi
+          all='["host","messages","usage","status"]'
+          if echo "$changed" | grep -qE '^(packages/|federation\.ts|bun\.lock|package\.json|scripts/release\.mjs)'; then
+            echo "apps=$all" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          apps=$(for a in host messages usage status; do echo "$changed" | grep -q "^apps/$a/" && printf '"%s",' "$a"; done)
+          echo "apps=[${apps%,}]" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: changes
+    if: needs.changes.outputs.apps != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.changes.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: bun install --frozen-lockfile
+      - run: bun run --filter "@testbed/${{ matrix.app }}" build
+      - name: Load the published site
+        run: git clone --depth 1 --branch gh-pages "https://github.com/${{ github.repository }}.git" site || mkdir -p site
+      - run: rm -rf site/.git && touch site/.nojekyll
+      - run: node scripts/release.mjs --only "${{ matrix.app }}"
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: site
+          keep_files: true
+          commit_message: "deploy ${{ matrix.app }} ${{ github.sha }}"

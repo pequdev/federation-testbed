@@ -1,0 +1,127 @@
+/* apps/host/src/host.css: the shell's layout. Tokens come from @testbed/tokens, written on :root at start. */
+/* biome-ignore-all lint/style/noDescendingSpecificity: component-scoped rules, read top to bottom */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--tb-bg);
+  color: var(--tb-text);
+  font-family: var(--tb-font);
+  line-height: 1.45;
+}
+a {
+  color: var(--tb-focus);
+}
+:focus-visible {
+  outline: 2px solid var(--tb-focus);
+  outline-offset: 2px;
+}
+.tb-skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--tb-surface-2);
+  padding: 8px 12px;
+  z-index: 10;
+}
+.tb-skip:focus {
+  left: 8px;
+}
+.tb-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--tb-line);
+  background: var(--tb-surface);
+}
+.tb-brand {
+  margin: 0;
+  font-weight: 700;
+}
+.tb-header nav {
+  display: flex;
+  gap: 4px;
+}
+.tb-header nav a {
+  padding: 4px 10px;
+  border-radius: var(--tb-radius);
+  text-decoration: none;
+  color: var(--tb-text-muted);
+  border: 1px solid transparent;
+}
+.tb-header nav a[aria-current="page"] {
+  color: var(--tb-text);
+  border-color: var(--tb-line);
+  background: var(--tb-surface-2);
+}
+.tb-header .tb-slot {
+  margin-left: auto;
+  min-height: 0;
+}
+.tb-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.tb-main h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+}
+.tb-lede {
+  color: var(--tb-text-muted);
+  margin: 0 0 24px;
+}
+.tb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+}
+.tb-grid h2 {
+  font-size: 1.125rem;
+  margin: 0 0 8px;
+}
+.tb-slot {
+  min-height: 48px;
+}
+.tb-slot__loading,
+.tb-slot__error {
+  color: var(--tb-text-muted);
+}
+.tb-slot__fallback {
+  border: 1px dashed var(--tb-line);
+  border-radius: var(--tb-radius);
+  padding: 12px 16px;
+  background: var(--tb-surface);
+}
+.tb-slot__fallback h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+.tb-slot__fallback button {
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: var(--tb-radius);
+  border: 1px solid var(--tb-line);
+  background: var(--tb-surface-2);
+  color: var(--tb-text);
+  cursor: pointer;
+}
+.tb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .tb-grid {
+    grid-template-columns: 1fr;
+  }
+  .tb-header .tb-slot {
+    margin-left: 0;
+  }
+}

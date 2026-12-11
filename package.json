@@ -1,0 +1,44 @@
+{
+  "name": "federation-testbed",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small federated frontend for fault injection: one host shell, three remotes with versioned contracts, and four failure-handling patterns to compare.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "bun run --filter './apps/*' build",
+    "release": "node scripts/release.mjs",
+    "serve": "node scripts/serve.mjs",
+    "type:check": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "rstest run",
+    "e2e": "node scripts/e2e.mjs",
+    "quality:gate": "bun run lint && bun run type:check && bun run test && bun run build && bun run release && bun run e2e"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@module-federation/enhanced": "2.9.7",
+    "@module-federation/rsbuild-plugin": "2.9.7",
+    "@rsbuild/core": "2.3.8",
+    "@rsbuild/plugin-react": "2.1.1",
+    "@rstest/core": "0.12.6",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "happy-dom": "21.0.4",
+    "playwright-core": "1.65.2",
+    "typescript": "7.0.2"
+  }
+}

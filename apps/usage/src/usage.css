@@ -1,0 +1,75 @@
+/* apps/usage/src/usage.css: reads the host's --tb-* tokens, never sets them. */
+.tb-usage {
+  display: grid;
+  gap: calc(var(--tb-space) * 2);
+  color: var(--tb-text);
+  font-family: var(--tb-font);
+}
+.tb-usage__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tb-space);
+  align-items: center;
+  justify-content: space-between;
+}
+.tb-usage fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tb-usage legend {
+  float: left;
+  margin-right: 8px;
+  color: var(--tb-text-muted);
+}
+.tb-usage button {
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: var(--tb-radius);
+  border: 1px solid var(--tb-line);
+  background: var(--tb-surface-2);
+  color: var(--tb-text);
+  cursor: pointer;
+}
+.tb-usage button:focus-visible,
+.tb-usage input:focus-visible {
+  outline: 2px solid var(--tb-focus);
+  outline-offset: 2px;
+}
+.tb-usage__chart {
+  width: 100%;
+  height: auto;
+  background: var(--tb-surface);
+  border: 1px solid var(--tb-line);
+  border-radius: var(--tb-radius);
+}
+.tb-usage__chart rect {
+  fill: var(--tb-accent);
+}
+.tb-usage table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.tb-usage caption {
+  text-align: left;
+  color: var(--tb-text-muted);
+  padding-bottom: 4px;
+}
+.tb-usage th,
+.tb-usage td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--tb-line);
+}
+.tb-usage td {
+  text-align: right;
+}
+.tb-usage__daily {
+  max-height: 240px;
+  display: block;
+  overflow: auto;
+}
