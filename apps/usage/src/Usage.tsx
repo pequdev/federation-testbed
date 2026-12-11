@@ -77,35 +77,37 @@ export function Usage({ seed = 11 }: UsageProps) {
           </tbody>
         </table>
       ) : null}
-      <table className="tb-usage__estimate">
-        <caption>Estimate for the month at example prices (not a price list)</caption>
-        <thead>
-          <tr>
-            <th scope="col">Item</th>
-            <th scope="col">Quantity</th>
-            <th scope="col">Price per unit</th>
-            <th scope="col">Amount</th>
-          </tr>
-        </thead>
-        <tbody>
-          {estimate.lines.map((l) => (
-            <tr key={l.item}>
-              <th scope="row">{LABEL[l.item]}</th>
-              <td>{l.quantity.toLocaleString('en')}</td>
-              <td>{unit(EXAMPLE_PRICES[l.item])}</td>
-              <td>{eur(l.amount)}</td>
+      <div className="tb-usage__fit">
+        <table className="tb-usage__estimate">
+          <caption>Estimate for the month at example prices (not a price list)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Quantity</th>
+              <th scope="col">Price per unit</th>
+              <th scope="col">Amount</th>
             </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row" colSpan={3}>
-              Total
-            </th>
-            <td>{eur(estimate.total)}</td>
-          </tr>
-        </tfoot>
-      </table>
+          </thead>
+          <tbody>
+            {estimate.lines.map((l) => (
+              <tr key={l.item}>
+                <th scope="row">{LABEL[l.item]}</th>
+                <td>{l.quantity.toLocaleString('en')}</td>
+                <td>{unit(EXAMPLE_PRICES[l.item])}</td>
+                <td>{eur(l.amount)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colSpan={3}>
+                Total
+              </th>
+              <td>{eur(estimate.total)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </div>
   );
 }

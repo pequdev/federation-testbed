@@ -73,3 +73,19 @@
   display: block;
   overflow: auto;
 }
+.tb-usage__fit {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.tb-usage__estimate th {
+  overflow-wrap: anywhere;
+}
+.tb-usage__estimate td {
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .tb-usage th,
+  .tb-usage td {
+    padding: 6px 4px;
+  }
+}
