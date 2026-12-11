@@ -1,6 +1,6 @@
 {
- "release": "0.1.0",
+ "release": "0.1.1",
  "contract": "1.0.0",
- "manifest": "v0.1.0/mf-manifest.json",
- "sha256": "77635ee18ac9489269889fbbb0250354697f876f0b36f7ae60b425b1792236dc"
+ "manifest": "v0.1.1/mf-manifest.json",
+ "sha256": "6858cb39c6a73f7e28452426dcd10510bd65b5a02f2b032720231a608808280a"
 }

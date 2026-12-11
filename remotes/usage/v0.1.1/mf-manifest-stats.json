@@ -1,0 +1,96 @@
+{
+  "id": "tb_usage",
+  "name": "tb_usage",
+  "metaData": {
+    "name": "tb_usage",
+    "globalName": "tb_usage",
+    "buildInfo": {
+      "buildVersion": "0.1.1",
+      "buildName": "@testbed/usage"
+    },
+    "publicPath": "auto",
+    "remoteEntry": {
+      "name": "remoteEntry.js",
+      "path": "",
+      "type": "global"
+    },
+    "types": {
+      "path": "",
+      "name": "",
+      "zip": "",
+      "api": ""
+    },
+    "pluginVersion": "2.9.7"
+  },
+  "shared": [
+    {
+      "id": "tb_usage:react",
+      "name": "react",
+      "version": "19.3.1",
+      "requiredVersion": "^19.3.0",
+      "singleton": true,
+      "assets": {
+        "js": {
+          "sync": [],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      },
+      "usedIn": [
+        "src/Usage.tsx"
+      ],
+      "usedExports": []
+    },
+    {
+      "id": "tb_usage:react/jsx-runtime",
+      "name": "react/jsx-runtime",
+      "version": "19.3.1",
+      "requiredVersion": "^19.3.0",
+      "singleton": true,
+      "assets": {
+        "js": {
+          "sync": [],
+          "async": []
+        },
+        "css": {
+          "sync": [],
+          "async": []
+        }
+      },
+      "usedIn": [
+        "src/Usage.tsx"
+      ],
+      "usedExports": []
+    }
+  ],
+  "remotes": [],
+  "exposes": [
+    {
+      "path": "./Usage",
+      "file": "src/Usage.tsx",
+      "id": "tb_usage:Usage",
+      "name": "Usage",
+      "requires": [
+        "react/jsx-runtime",
+        "react"
+      ],
+      "assets": {
+        "js": {
+          "sync": [
+            "static/js/async/__federation_expose_Usage.47b6cd72a6.js"
+          ],
+          "async": []
+        },
+        "css": {
+          "sync": [
+            "static/css/async/__federation_expose_Usage.4e3131b694.css"
+          ],
+          "async": []
+        }
+      }
+    }
+  ]
+}
