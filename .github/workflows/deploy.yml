@@ -41,7 +41,7 @@ jobs:
           if echo "$changed" | grep -qE '^(packages/|federation\.ts|bun\.lock|package\.json|scripts/release\.mjs)'; then
             echo "apps=$all" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          apps=$(for a in host messages usage status; do echo "$changed" | grep -q "^apps/$a/" && printf '"%s",' "$a"; done)
+          apps=$(for a in host messages usage status; do if echo "$changed" | grep -q "^apps/$a/"; then printf '"%s",' "$a"; fi; done)
           echo "apps=[${apps%,}]" >> "$GITHUB_OUTPUT"
   deploy:
     needs: changes
